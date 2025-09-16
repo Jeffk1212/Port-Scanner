@@ -1,20 +1,36 @@
-A Port Scanner 🔎
+# 🔎 Python Port Scanner
 
-A basic Python-based port scanner that can detect open ports and attempt simple service detection.  
-Made using Python's `socket` library, this project shows understanding of fundamental networking concepts while providing a usable security tool.  
+A Python-based port scanner that can detect open ports and perform basic service detection.
+This project demonstrates networking concepts, concurrency with threading, and performance measurement.
 
 ---
 
 ## ✨ Features
-- Scan multiple ports on a provided target.
-- Detect whether ports are open or closed.
-- Basic service detection for common ports (FTP, SSH, HTTP, HTTPS, etc.).
-- Banner grabbing (attempts to capture service data from open ports).
+
+* Scan multiple ports on a specified target.
+* Detect whether ports are **open** or **closed**.
+* Basic service detection for common ports (FTP, SSH, HTTP, HTTPS, etc.).
+* Banner grabbing (attempts to capture service data from open ports).
+* **Threaded scanning** with `ThreadPoolExecutor` for faster execution.
+* Measure and compare sequential vs threaded scan times to show performance improvement.
 
 ---
 
 ## 📦 Installation
+
 Clone the repository:
+
 ```bash
-git clone https://github.com/Jeffyk1212/Port-scanner.git
-cd port-scanner
+git clone https://github.com/Jeffk1212/Port-Scanner.git
+cd Port-Scanner
+```
+
+
+## ⚡ Usage
+
+Run the scanner on a target host:
+
+```bash
+python portscanner.py
+```
+
