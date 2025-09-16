@@ -1,4 +1,5 @@
 import socket
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
 class PortScanner():
@@ -16,15 +17,30 @@ class PortScanner():
         else:
             return False
 
+    
     def run_scan(self):
         print(f"Scanning {self.target}...")
         self.open_ports = []
-        for port in self.ports:
-            if self.scan_ports(port):
-                print(f"Port {port} is OPEN")
-                self.open_ports.append(port)
-            else:
-                print(f"Port {port} is CLOSED")
+
+        max_workers = 20
+
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_to_port = {executor.submit(self.scan_ports, port): port for port in self.ports}
+           
+            for fut in as_completed(future_to_port):
+                port = future_to_port[fut]
+                try:
+                    is_open = fut.result()   
+                except Exception as e:
+                    print(f"Error scanning {port}: {e}")
+                    continue
+
+                if is_open:
+                    print(f"Port {port} is OPEN")
+                    self.open_ports.append(port)
+                else:
+                    print(f"Port {port} is CLOSED")
+
     
     def service_detection(self):
         port_dic = {
@@ -51,8 +67,7 @@ class PortScanner():
                 print(f"Error occured {e}")
 
 
-url = "youtube.com"
-ports = [20,21,80,443]
-yt = PortScanner(url,ports)
-yt.run_scan()
-yt.service_detection()
+test = '192.168.0.1'
+ports = list(range(1,1001))
+test_scan = PortScanner(test,ports)
+test_scan.run_scan()
